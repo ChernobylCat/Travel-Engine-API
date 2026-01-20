@@ -1,42 +1,36 @@
-# White Cassini - Travel Engine API
+﻿# Travel-Engine-API
 
-A high-performance Go-based flight aggregation engine that queries multiple airline providers in parallel with intelligent caching.
+> **White Cassini** - High-performance flight meta-search engine backend.
 
-## Features
+---
 
-- **Fan-Out/Fan-In Pattern**: Query multiple airline providers concurrently
-- **Redis Caching**: SWR (Stale-While-Revalidate) caching with 15min TTL
-- **Streaming Support**: Real-time result streaming via channels
-- **2s Hard Timeout**: Graceful degradation for slow providers
+**Travel-Engine-API** (White Cassini) is a Go-based flight aggregation engine implementing the Fan-Out/Fan-In pattern to query multiple providers concurrently. It uses Redis for Stale-While-Revalidate caching.
 
-## Architecture
+## 🏗 Architecture
 
-```
-┌─────────────┐     ┌──────────────────┐     ┌─────────────────┐
-│  HTTP API   │────▶│ FlightAggregator │────▶│ AirlineProvider │
-└─────────────┘     └──────────────────┘     └─────────────────┘
-                           │                         ▲
-                           ▼                         │
-                    ┌─────────────┐          ┌───────┴───────┐
-                    │ Redis Cache │          │ Multiple APIs │
-                    └─────────────┘          └───────────────┘
-```
+- **Aggregator**    : Concurrent queries to airline providers (Fan-Out).
+- **Cache**         : Redis for caching search results (SWR).
+- **Stream**        : Real-time result streaming via Go channels.
 
-## Quick Start
+## 🛠 Tech Stack
+
+- **Language**      : Go 1.21+
+- **Framework**     : Echo v4
+- **Cache**         : Redis
+- **Concurrency**   : `sync.WaitGroup`, Channels
+
+## 🚀 Getting Started
 
 ```bash
-# Install dependencies
+# Install deps
 go mod tidy
 
-# Run the server
+# Run server
 go run ./cmd/api
 
-# Search flights
-curl "http://localhost:8080/search?from=CGK&to=DPS&date=2024-03-15"
+# Test Search
+curl "http://localhost:8080/search?from=CGK&to=DPS"
 ```
 
-## Tech Stack
-
-- **Go 1.21+** with sync.WaitGroup concurrency
-- **Echo v4** for HTTP routing
-- **go-redis/v9** for caching
+## 📄 License
+MIT
